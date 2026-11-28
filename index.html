@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>New Urban Communities | GIS Portal</title>
+
+<style>
+:root {
+    --navy: #142b45;
+    --blue: #2469a5;
+    --light-blue: #eaf2fa;
+    --text: #24364b;
+    --muted: #78889a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 15%, #e5eef8 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #e9f1f9 0, transparent 35%),
+        #f5f7fa;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+/* MAIN PORTAL */
+
+.portal {
+    width: 100%;
+    max-width: 590px;
+    background: rgba(255,255,255,0.96);
+    border: 1px solid #e5ebf2;
+    border-radius: 18px;
+    padding: 48px 45px;
+    text-align: center;
+    box-shadow: 0 20px 65px rgba(26,53,82,0.09);
+    position: relative;
+    overflow: hidden;
+    animation: appear .7s ease;
+}
+
+.portal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg,#173c60,#428ac3,#173c60);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.category {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #edf4fa;
+    color: #3974a7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: var(--navy);
+    font-size: clamp(27px, 5vw, 36px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.7px;
+}
+
+.divider {
+    width: 48px;
+    height: 3px;
+    background: #397bb3;
+    border-radius: 5px;
+    margin: 23px auto;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    max-width: 440px;
+    margin: 0 auto 30px;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 32px;
+}
+
+.feature {
+    background: #f4f7fa;
+    border: 1px solid #e8edf2;
+    color: #60748a;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.open-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    min-width: 205px;
+    padding: 16px 25px;
+    background: linear-gradient(135deg,#245f94,#347fb9);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(36,95,148,.20);
+    transition: .3s;
+}
+
+.open-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(36,95,148,.28);
+    background: linear-gradient(135deg,#194c7a,#286ba3);
+}
+
+.arrow {
+    font-size: 18px;
+    transition: .3s;
+}
+
+.open-btn:hover .arrow {
+    transform: translateX(4px);
+}
+
+.footer {
+    margin-top: 30px;
+    color: #a0aaba;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* PROJECT SCREEN */
+
+#projectViewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #f3f6fa;
+}
+
+.viewer-header {
+    height: 55px;
+    background: #142b45;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    justify-content: space-between;
+    color: white;
+}
+
+.viewer-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .7px;
+}
+
+.back-btn {
+    background: rgba(255,255,255,.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,.25);
+}
+
+#projectFrame {
+    width: 100%;
+    height: calc(100% - 55px);
+    border: none;
+    display: block;
+    background: white;
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 15px;
+    }
+
+    .portal {
+        padding: 38px 22px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .viewer-header {
+        padding: 0 12px;
+    }
+
+    .viewer-title {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN PORTAL -->
+
+<main class="portal" id="mainPage">
+
+    <div class="category">
+        GEOSPATIAL INFORMATION SYSTEM
+    </div>
+
+    <h1>
+        New Urban Communities
+        <br>
+        GIS Database
+    </h1>
+
+    <div class="divider"></div>
+
+    <p class="description">
+        An integrated geospatial database for new urban
+        communities, providing a centralized platform for
+        infrastructure networks, spatial information,
+        and urban development data.
+    </p>
+
+    <div class="features">
+        <span class="feature">Spatial Database</span>
+        <span class="feature">Infrastructure Networks</span>
+        <span class="feature">Urban Development</span>
+    </div>
+
+    <button class="open-btn" onclick="openProject()">
+        OPEN PROJECT
+        <span class="arrow">→</span>
+    </button>
+
+    <div class="footer">
+        NEW URBAN COMMUNITIES GEOSPATIAL PLATFORM
+    </div>
+
+</main>
+
+
+<!-- PROJECT VIEWER -->
+
+<section id="projectViewer">
+
+    <header class="viewer-header">
+
+        <button class="back-btn" onclick="closeProject()">
+            ← BACK TO PORTAL
+        </button>
+
+        <div class="viewer-title">
+            GIS DATABASE | PROJECT VIEW
+        </div>
+
+    </header>
+
+    <iframe
+        id="projectFrame"
+        src=""
+        allowfullscreen>
+    </iframe>
+
+</section>
+
+
+<script>
+
+const PROJECT_LINK =
+"https://www.arcgis.com/apps/instant/basic/index.html?appid=9e41cfdad8984de192786b6162618ff6";
+
+function openProject() {
+
+    document.getElementById("mainPage").style.display = "none";
+
+    document.getElementById("projectViewer").style.display = "block";
+
+    document.getElementById("projectFrame").src = PROJECT_LINK;
+
+}
+
+function closeProject() {
+
+    document.getElementById("projectFrame").src = "";
+
+    document.getElementById("projectViewer").style.display = "none";
+
+    document.getElementById("mainPage").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
