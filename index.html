@@ -4,14 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>New Urban Communities | GIS Portal</title>
+<title>New Urban Communities GIS Portal</title>
 
 <style>
 :root {
     --navy: #142b45;
     --blue: #2469a5;
-    --light-blue: #eaf2fa;
     --text: #24364b;
     --muted: #78889a;
 }
@@ -26,14 +24,13 @@ body {
     min-height: 100vh;
     font-family: "Segoe UI", Arial, sans-serif;
     background:
-        radial-gradient(circle at 15% 15%, #e5eef8 0, transparent 35%),
-        radial-gradient(circle at 85% 85%, #e9f1f9 0, transparent 35%),
+        radial-gradient(circle at 15% 15%, #e5eef8, transparent 35%),
+        radial-gradient(circle at 85% 85%, #e9f1f9, transparent 35%),
         #f5f7fa;
-    color: var(--text);
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 24px;
+    padding: 20px;
 }
 
 /* MAIN PORTAL */
@@ -41,15 +38,15 @@ body {
 .portal {
     width: 100%;
     max-width: 590px;
-    background: rgba(255,255,255,0.96);
+    background: white;
     border: 1px solid #e5ebf2;
     border-radius: 18px;
-    padding: 48px 45px;
+    padding: 48px 35px;
     text-align: center;
-    box-shadow: 0 20px 65px rgba(26,53,82,0.09);
+    box-shadow: 0 20px 65px rgba(26,53,82,.09);
     position: relative;
     overflow: hidden;
-    animation: appear .7s ease;
+    animation: appear .6s ease;
 }
 
 .portal::before {
@@ -87,18 +84,16 @@ body {
 
 h1 {
     color: var(--navy);
-    font-size: clamp(27px, 5vw, 36px);
-    font-weight: 700;
+    font-size: clamp(27px,5vw,36px);
     line-height: 1.3;
-    letter-spacing: -.7px;
 }
 
 .divider {
     width: 48px;
     height: 3px;
     background: #397bb3;
-    border-radius: 5px;
     margin: 23px auto;
+    border-radius: 5px;
 }
 
 .description {
@@ -128,12 +123,7 @@ h1 {
 }
 
 .open-btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    min-width: 205px;
-    padding: 16px 25px;
+    padding: 16px 32px;
     background: linear-gradient(135deg,#245f94,#347fb9);
     color: white;
     border: none;
@@ -142,23 +132,12 @@ h1 {
     font-weight: 700;
     letter-spacing: 1.5px;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(36,95,148,.20);
     transition: .3s;
 }
 
 .open-btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(36,95,148,.28);
-    background: linear-gradient(135deg,#194c7a,#286ba3);
-}
-
-.arrow {
-    font-size: 18px;
-    transition: .3s;
-}
-
-.open-btn:hover .arrow {
-    transform: translateX(4px);
+    box-shadow: 0 12px 25px rgba(36,95,148,.25);
 }
 
 .footer {
@@ -168,60 +147,87 @@ h1 {
     letter-spacing: 1px;
 }
 
-/* PROJECT SCREEN */
+/* PROJECT VIEWER */
 
 #projectViewer {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: #f3f6fa;
-}
-
-.viewer-header {
-    height: 55px;
-    background: #142b45;
-    display: flex;
-    align-items: center;
-    padding: 0 20px;
-    justify-content: space-between;
-    color: white;
-}
-
-.viewer-title {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .7px;
-}
-
-.back-btn {
-    background: rgba(255,255,255,.12);
-    color: white;
-    border: 1px solid rgba(255,255,255,.2);
-    padding: 8px 16px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: 600;
-    transition: .2s;
-}
-
-.back-btn:hover {
-    background: rgba(255,255,255,.25);
+    background: white;
 }
 
 #projectFrame {
     width: 100%;
-    height: calc(100% - 55px);
+    height: 100%;
     border: none;
     display: block;
-    background: white;
 }
 
+/* CITY SELECTOR */
+
+.city-control {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 9px 12px;
+    border-radius: 9px;
+    box-shadow: 0 3px 16px rgba(0,0,0,.16);
+}
+
+.city-control label {
+    color: #193b5b;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.city-control select {
+    min-width: 175px;
+    padding: 10px 12px;
+    border: 1px solid #d9e2ec;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #263c53;
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.city-control select:focus {
+    border-color: #347fb9;
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 110;
+    background: rgba(20,43,69,.90);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: #2469a5;
+}
+
+/* MOBILE */
+
 @media(max-width: 550px) {
-    body {
-        padding: 15px;
-    }
 
     .portal {
         padding: 38px 22px;
@@ -231,16 +237,26 @@ h1 {
         font-size: 27px;
     }
 
-    .description {
-        font-size: 13px;
+    .city-control {
+        top: 12px;
+        right: 10px;
+        left: 10px;
+        justify-content: center;
+        gap: 7px;
     }
 
-    .viewer-header {
-        padding: 0 12px;
+    .city-control select {
+        min-width: 0;
+        width: 165px;
     }
 
-    .viewer-title {
-        font-size: 10px;
+    .city-control label {
+        font-size: 11px;
+    }
+
+    .back-btn {
+        top: 65px;
+        left: 10px;
     }
 }
 </style>
@@ -278,8 +294,7 @@ h1 {
     </div>
 
     <button class="open-btn" onclick="openProject()">
-        OPEN PROJECT
-        <span class="arrow">→</span>
+        OPEN PROJECT →
     </button>
 
     <div class="footer">
@@ -293,17 +308,41 @@ h1 {
 
 <section id="projectViewer">
 
-    <header class="viewer-header">
+    <!-- CITY SELECTOR -->
 
-        <button class="back-btn" onclick="closeProject()">
-            ← BACK TO PORTAL
-        </button>
+    <div class="city-control">
 
-        <div class="viewer-title">
-            GIS DATABASE | PROJECT VIEW
-        </div>
+        <label for="citySelect">اختار المدينة</label>
 
-    </header>
+        <select id="citySelect" onchange="zoomToCity()">
+
+            <option value="">اختار المدينة</option>
+
+            <option value="newCairo">القاهرة الجديدة</option>
+            <option value="obour">العبور</option>
+            <option value="shorouk">الشروق</option>
+            <option value="marina">مارينا</option>
+            <option value="marabella">مارابيلا</option>
+            <option value="maraqia">مراقيا</option>
+            <option value="newBeniSuef">بني سويف الجديدة</option>
+            <option value="newFayoum">الفيوم الجديدة</option>
+            <option value="minya">المنيا</option>
+            <option value="sohag">سوهاج</option>
+            <option value="qena">قنا</option>
+            <option value="badr">بدر</option>
+            <option value="newMansoura">المنصورة الجديدة</option>
+
+        </select>
+
+    </div>
+
+    <!-- BACK BUTTON -->
+
+    <button class="back-btn" onclick="closeProject()">
+        ← BACK
+    </button>
+
+    <!-- ARCGIS PROJECT -->
 
     <iframe
         id="projectFrame"
@@ -316,8 +355,13 @@ h1 {
 
 <script>
 
+/* ARCGIS PROJECT LINK */
+
 const PROJECT_LINK =
 "https://www.arcgis.com/apps/instant/basic/index.html?appid=9e41cfdad8984de192786b6162618ff6";
+
+
+/* OPEN PROJECT */
 
 function openProject() {
 
@@ -329,13 +373,194 @@ function openProject() {
 
 }
 
+
+/* CITY BOUNDARY CENTERS FROM THE SUPPLIED SHAPEFILE (WGS84) */
+const CITY_ZOOM = {
+    "qena": {
+        "name": "قنا",
+        "lon": 32.7294778,
+        "lat": 26.2315536,
+        "level": 14,
+        "bounds": [
+            32.7058324,
+            26.2088338,
+            32.7531322,
+            26.2542702
+        ]
+    },
+    "marina": {
+        "name": "مارينا",
+        "lon": 29.0037156,
+        "lat": 30.8348011,
+        "level": 13,
+        "bounds": [
+            28.9443332,
+            30.8107372,
+            29.063072,
+            30.8588399
+        ]
+    },
+    "maraqia": {
+        "name": "مراقيا",
+        "lon": 29.4810307,
+        "lat": 30.9351819,
+        "level": 16,
+        "bounds": [
+            29.4731035,
+            30.9300768,
+            29.4889571,
+            30.9402866
+        ]
+    },
+    "marabella": {
+        "name": "مارابيلا",
+        "lon": 29.3376104,
+        "lat": 30.872343,
+        "level": 16,
+        "bounds": [
+            29.3323791,
+            30.8679936,
+            29.3428412,
+            30.8766923
+        ]
+    },
+    "sohag": {
+        "name": "سوهاج",
+        "lon": 31.6693661,
+        "lat": 26.4454358,
+        "level": 14,
+        "bounds": [
+            31.6498125,
+            26.4177828,
+            31.6889292,
+            26.4730862
+        ]
+    },
+    "badr": {
+        "name": "بدر",
+        "lon": 31.7278654,
+        "lat": 30.1408268,
+        "level": 13,
+        "bounds": [
+            31.6789744,
+            30.1022489,
+            31.7767939,
+            30.1793872
+        ]
+    },
+    "minya": {
+        "name": "المنيا",
+        "lon": 30.8260109,
+        "lat": 28.102021,
+        "level": 13,
+        "bounds": [
+            30.7841335,
+            28.0592827,
+            30.8678551,
+            28.1447466
+        ]
+    },
+    "newMansoura": {
+        "name": "المنصورة الجديدة",
+        "lon": 31.4338486,
+        "lat": 31.47977,
+        "level": 14,
+        "bounds": [
+            31.410699,
+            31.4640957,
+            31.4570058,
+            31.4954401
+        ]
+    },
+    "newCairo": {
+        "name": "القاهرة الجديدة",
+        "lon": 31.4590288,
+        "lat": 30.0303455,
+        "level": 12,
+        "bounds": [
+            31.3590375,
+            29.9671975,
+            31.5591449,
+            30.093419
+        ]
+    },
+    "obour": {
+        "name": "العبور",
+        "lon": 31.4731155,
+        "lat": 30.2254328,
+        "level": 13,
+        "bounds": [
+            31.4375847,
+            30.1640622,
+            31.5086906,
+            30.286794
+        ]
+    },
+    "shorouk": {
+        "name": "الشروق",
+        "lon": 31.630054,
+        "lat": 30.1461509,
+        "level": 13,
+        "bounds": [
+            31.589252,
+            30.1067516,
+            31.6708882,
+            30.185538
+        ]
+    },
+    "newBeniSuef": {
+        "name": "بني سويف الجديدة",
+        "lon": 31.1336967,
+        "lat": 29.0467399,
+        "level": 13,
+        "bounds": [
+            31.0722737,
+            29.0009576,
+            31.1951738,
+            29.092494
+        ]
+    },
+    "newFayoum": {
+        "name": "الفيوم الجديدة",
+        "lon": 30.892687,
+        "lat": 29.206166,
+        "level": 13,
+        "bounds": [
+            30.8755319,
+            29.1686169,
+            30.9098295,
+            29.2437127
+        ]
+    }
+};
+
+/* ZOOM TO THE SELECTED CITY */
+function zoomToCity() {
+    const cityKey = document.getElementById("citySelect").value;
+    if (!cityKey || !CITY_ZOOM[cityKey]) return;
+
+    const city = CITY_ZOOM[cityKey];
+    const url = new URL(PROJECT_LINK);
+
+    // ArcGIS Instant Apps accepts geographic center coordinates and a zoom level.
+    url.searchParams.set("center", `${city.lon},${city.lat}`);
+    url.searchParams.set("level", String(city.level));
+
+    document.getElementById("projectFrame").src = url.toString();
+}
+
+
+/* BACK TO PORTAL */
+
 function closeProject() {
 
     document.getElementById("projectFrame").src = "";
 
+    document.getElementById("citySelect").value = "";
+
     document.getElementById("projectViewer").style.display = "none";
 
-    document.getElementById("mainPage").style.display = "block";
+    document.getElementById("mainPage").style.display = "flex";
 
 }
 
